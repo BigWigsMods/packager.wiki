@@ -1,5 +1,3 @@
-This file can have two names: `pkgmeta.yaml`, or `.pkgmeta`. If, for some reason, your repository contains both files, pkgmeta.yaml will take precedence. For the remainder of this article, we will refer to the file as PackageMeta.
-
 ### Location of the File
 The PackageMeta file is a YAML file that goes in the root of your repository project folder. This means /trunk/ for Subversion users and / for Git and Mercurial users. Remember to use **spaces instead of tabs** for indentation in the file. Your PackageMeta file, if it exists, will be validated when you commit.
 
