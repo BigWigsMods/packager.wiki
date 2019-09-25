@@ -91,25 +91,27 @@ The insides aren't removed so that line numbers stay the same, they just cause t
   -- Your code here
 --@end-debug@
 ```
-
-Turns into
+and
 ```lua
 --[===[@debug
   -- Your code here
 --@end-debug]===]
 ```
+
+Turn into
 ```lua
 --[===[@non-debug@
   -- Your code here
 --@end-non-debug@]===]
 ```
-
-Turns into
+and
 ```lua
 --@non-debug@
   -- Your code here
 --@end-non-debug@
 ```
+
+
 ### XML
 
 ```xml
