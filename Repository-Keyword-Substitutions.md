@@ -5,31 +5,37 @@ When repositories are packaged, certain keyword substitutions take place on text
 `@file-revision@`
 
 Turns into the current revision of the file in integer form. e.g. 1234
+
 **Note**: For Git, this will use the file hash.
 
 `@project-revision@`
 
 Turns into the highest revision of the entire project in integer form. e.g. `1234`
+
 **Note**: For Git, this will use the commit hash.
 
 `@file-hash@`
 
 Turns into the hash of the file in hex form. e.g. `106c634df4b3dd4691bf24e148a23e9af35165ea`
+
 **Note**: No replacement will occur for Subversion.
 
 `@project-hash@`
 
 Turns into the hash of the entire project in hex form. e.g. `106c634df4b3dd4691bf24e148a23e9af35165ea`
+
 **Note**: No replacement will occur for Subversion.
 
 `@file-abbreviated-hash@`
 
 Turns into the abbreviated hash of the file in hex form. e.g. `106c63`
+
 **Note**: No replacement will occur for Subversion.
 
 `@project-abbreviated-hash@`
 
 Turns into the abbreviated hash of the entire project in hex form. e.g. `106c63`
+
 **Note**: No replacement will occur for Subversion.
 
 `@file-author@`
@@ -169,20 +175,21 @@ These occur from packages created not from tags, i.e. alpha packages. This is us
   -- Your code here
 --@end-alpha@
 ```
-
-Turns into
-```lua
---[===[@alpha
-  -- Your code here
---@end-alpha]===]
-
+and
 ```lua
 --[===[@non-alpha@
   -- Your code here
 --@end-non-alpha@]===]
 ```
 
-Turns into
+
+Turn into
+```lua
+--[===[@alpha
+  -- Your code here
+--@end-alpha]===]
+```
+and
 ```lua
 --@non-alpha@
   -- Your code here
@@ -210,6 +217,7 @@ and
   <something />
 <!--@end-non-alpha@-->
 ```
+
 Turn into
 ```xml
 <!--@alpha
