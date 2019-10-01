@@ -12,24 +12,26 @@ Externals are specified by providing the `externals` header and key-value pairs 
 
 ```yaml
 externals:
-  libs/LibStub:
+  Libs/LibStub:
     url: https://repos.wowace.com/wow/libstub/trunk
     tag: 1.0
-  libs/CallbackHandler-1.0:
+  Libs/CallbackHandler-1.0:
     url: https://repos.wowace.com/wow/callbackhandler/trunk/CallbackHandler-1.0
     tag: latest
-  libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/trunk
-  libs/LibBanana-1.0:
+  Libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/trunk
+  Libs/LibBanana-1.0:
     url: https://github.com/monkehdude/LibBanana-1.0.git
     curse-slug: libbanana-1-0
-  libs/LibSuit-2.0:
+  Libs/LibSuit-2.0:
     url: https://repos.curseforge.net/wow/libsuit-2-0
     type: hg
 ```
 
-In this example, LibMonkey, LibBanana and LibSuit will be packaged with the latest version available, CallbackHandler will be packaged with the latest tag available, and LibStub will be packaged with tag 1.0 always.
+You do not need to have an empty `Libs` folder for the above example to work, it will be created for you.
 
-You do not need to have an empty libs folder for the above example to work, it will be created for you. The packager will try to guess the repo type from the url, but you can define it using the `type` header. Subversion (svn), Git (git), and Mercurial (hg) are supported.
+In this example, `LibMonkey`, `LibBanana` and `LibSuit` will be packaged with the latest version available, `CallbackHandler` will be packaged with the latest tag available, and `LibStub` will be packaged with tag 1.0 always.
+
+The packager will try to guess the repo type from the url, but you can define it using the `type` directive. Subversion (svn), Git (git), and Mercurial (hg) repos are supported.
 
 The packager will also try to parse an external's `.pkgmeta`, if it is present, to ignore files.
 
@@ -120,7 +122,7 @@ Supported markup types are: `plain`, `html`, and `markdown`.
 
 ### Creating a nolib package
 
-If your project has libraries, you can also create a second addon zip that does not include any externals, or a `nolib` package. This is disabled by default and nolib packages and will never be uploaded to CurseForge. If you publish GitHub releases, the nolib package will be attached to the release.
+If your project has libraries, you can also create a second addon zip that does not include any externals, or a `nolib` package. This is **disabled** by default and nolib packages and will never be uploaded to CurseForge. If you publish GitHub releases, the nolib package will be attached to the release.
 
 ```yaml
 enable-nolib-creation: yes
@@ -132,16 +134,17 @@ enable-nolib-creation: yes
 package-as: Monkey
 
 externals:
-  libs/LibStub:
+  Libs/LibStub:
     url: https://repos.wowace.com/wow/libstub/trunk
     tag: 1.0
-  libs/CallbackHandler-1.0:
+  Libs/CallbackHandler-1.0:
     url: https://repos.wowace.com/wow/callbackhandler/trunk/CallbackHandler-1.0
     tag: latest
-  libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/trunk
-  libs/LibBanana-1.0:
+  Libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/trunk
+  Libs/LibBanana-1.0:
     url: https://github.com/monkehdude/LibBanana-1.0.git
-  libs/LibSuit-2.0:
+    curse-slug: libbanana-1-0
+  Libs/LibSuit-2.0:
     url: https://repos.curseforge.net/wow/libsuit-2-0
     type: hg
 
