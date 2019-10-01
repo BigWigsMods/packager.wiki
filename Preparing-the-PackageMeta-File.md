@@ -6,9 +6,9 @@ In Windows it is a bit difficult to create a "dot file", but if you add a period
 
 Please note, the YAML spec disallows tabs so **make sure you use spaces for indentation** or the packager will not parse your `.pkgmeta` file correctly.
 
-### Specifying externals
+### Including external libraries
 
-Externals are specified by providing the `externals` header and key-value pairs for the local path to the remote repository.
+External libraries, or just "externals", are specified by providing the `externals` header and key-value pairs for the local path to the remote repository.
 
 ```yaml
 externals:
@@ -122,7 +122,7 @@ Supported markup types are: `plain`, `html`, and `markdown`.
 
 ### Creating a nolib package
 
-If your project has libraries, you can also create a second addon zip that does not include any externals, or a `nolib` package. This is **disabled** by default and nolib packages and will never be uploaded to CurseForge. If you publish GitHub releases, the nolib package will be attached to the release.
+If your project has libraries, you can also create a second package zip file that does not include any libraries added using the `externals` header, called a `nolib` package. This is **disabled** by default and nolib packages and will never be uploaded to CurseForge. If you publish GitHub releases, the nolib package will be attached to the release.
 
 ```yaml
 enable-nolib-creation: yes
