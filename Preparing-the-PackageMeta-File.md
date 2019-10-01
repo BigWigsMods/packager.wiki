@@ -1,65 +1,41 @@
-### Location of the File
-The PackageMeta file is a YAML file that goes in the root of your repository project folder. This means /trunk/ for Subversion users and / for Git and Mercurial users. Remember to use **spaces instead of tabs** for indentation in the file. Your PackageMeta file, if it exists, will be validated when you commit.
+## The PackageMeta file
 
-### Creating the File
-On some OSes (Windows for example) there is a bit of difficulty creating this with the name `.pkgmeta`. To create the file correctly, you will need to use quotations around the file name. A simple mechanism to create this file is to follow these steps:
+The PackageMeta file is a [YAML](https://en.wikipedia.org/wiki/YAML) file named `.pkgmeta` that goes in the root of your project directory. This file is used to configure the packager for your addon.
 
-- Open Notepad or your preferred text editor (not a word processor).
-- Make sure you have a blank document by going to the File menu and selecting New.
-- Go to the File menu and select Save As.
-- Navigate to the directory you want the file to be saved in.
-- In the box for the filename to save as type `.pkgmeta`.
-- Save the file.
+In Windows it is a bit difficult to create a "dot file", but if you add a period at the end of the file name, it will keep the leading period and drop the ending one. For example, typing `.pkgmeta.` as the name after creating a new file will save the file as `.pkgmeta`.
 
-Alternatively if you have issues with that method you can use the command line prompt to rename a text file.
+Please note, the YAML spec disallows tabs so **make sure you use spaces for indentation** or the packager will not parse your `.pkgmeta` file correctly.
 
-- In Windows Explorer, create a new text document. You can name it to whatever you want, lets call it foo.txt.
-- In the address bar, click into the white space, type in `cmd` and hit enter. This will open a command window.
-- Type in the following to rename foo.txt to .pkgmeta:
+### Specifying externals
 
-```bat
-move foo.txt .pkgmeta
-```
-
-
-### Specifying Externals
-Externals are specified by providing the externals header and key-value pairs for the local path to the remote repository.
-
-Example:
+Externals are specified by providing the `externals` header and key-value pairs for the local path to the remote repository.
 
 ```yaml
 externals:
   libs/LibStub:
-    url: https://repos.wowace.com/wow/libstub/mainline/trunk
-    tag: latest
+    url: https://repos.wowace.com/wow/libstub/trunk
+    tag: 1.0
   libs/CallbackHandler-1.0:
-    url: https://repos.wowace.com/wow/callbackhandler/mainline/trunk/CallbackHandler-1.0
+    url: https://repos.wowace.com/wow/callbackhandler/trunk/CallbackHandler-1.0
     tag: latest
-  libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/mainline/trunk
+  libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/trunk
   libs/LibBanana-1.0:
-    url: https://repos.curseforge.net/wow/libbanana-1-0/mainline.git
-    tag: 1.2
+    url: https://github.com/monkehdude/LibBanana-1.0.git
+    curse-slug: libbanana-1-0
   libs/LibSuit-2.0:
-    url: https://repos.curseforge.net/wow/libsuit-2-0/mainline
+    url: https://repos.curseforge.net/wow/libsuit-2-0
+    type: hg
 ```
 
-In this example, LibMonkey and LibSuit will be packaged with the latest version available, LibStub and CallbackHandler will be packaged with the latest tag available, and LibBanana will be packaged with tag 1.2 always.
+In this example, LibMonkey, LibBanana and LibSuit will be packaged with the latest version available, CallbackHandler will be packaged with the latest tag available, and LibStub will be packaged with tag 1.0 always.
 
-You do not need to have an empty libs folder for the above example to work, it will be created for you. Unlike svn:externals, you can specify any repository type, be it svn, git, or hg.
+You do not need to have an empty libs folder for the above example to work, it will be created for you. The packager will try to guess the repo type from the url, but you can define it using the `type` header. Subversion (svn), Git (git), and Mercurial (hg) are supported.
 
-**Note**: Your remote paths will be validated to check if they exist when you commit. This may cause you to wait a few moments.
+The packager will also try to parse an external's `.pkgmeta`, if it is present, to ignore files.
 
+### Moving folders around
 
-#### Why not just use svn:externals?
-
-The main reason to not use svn:externals is that since CurseForge provides Subversion, Git, and Mercurial support, the PackageMeta file is an easy way to support all three equally. Also, svn:externals can only refer to other subversion repositories, whereas with the PackageMeta file, there is nothing stopping you from referencing repositories of unlike types.
-
-
-### Moving folders around with the packager
-
-There is a way to move folders by specifying in `.pkgmeta`. This is useful if you want to essentially have two addons in one game, particularly if one is a module of the other, e.g. `Monkey` and `Monkey_Suit`. `Suit` is inside the `Monkey` project, but can move out and be its own addon with your PackageMeta.
-
-Example:
+You can move folders by using the `move-folders` header and key-value pairs for the source and destination directory. For example, you can use this to package multiple module addons that load on demand.
 
 ```yaml
 move-folders:
@@ -67,134 +43,116 @@ move-folders:
   Monkey/Modules/Hat: Monkey_Hat
 ```
 
-For clarity, it is
+Note the package name is included as the root directory of the source folder. This example will move the folders `Modules/Suit` and `Modules/Hat` in your project directory to the root of the package as `Monkey_Suit` and `Monkey_Hat`. If the `Modules` directory is empty after moving a directory, it will be deleted and not included in the package.
 
-```yaml
-move-folders:
-  Source: Destination
-```
+### Ignoring files or folders
 
-As you can see, unlike other portions, you have to specify your addon's name, as this allows you to create modules.
+To make the packager ignore files, you can use the `ignore` header with a list of file paths or globs.
 
-
-### Ignoring Folders or Files
-
-To make the packager ignore files, you can easily do so by making an ignore header with filepaths underneath
-
-Example:
 ```yaml
 ignore:
-  - Scripts # ignore the scripts folder
-  - Some/File.txt # ignore a specific file
+  - Scripts            # ignore the scripts folder
+  - Modules/Debug.lua  # ignore a specific file
+  - *.txt              # ignore multiple files with a pattern
 ```
-It is to be assumed that this takes place before moving folders around with the move-folders header.
 
-Files beginning with a period, like `.pkgmeta` and `.docmeta`, are always **ignored** by the packager and should **not** be listed here.
+The path should be the working copy path and is not affected by `move-folders`. You can also specify paths that an external will add to ignore unwanted files that the external includes.
 
-### Changing the Package Name
-Instead of using the `Package as` box on your repository, you can specify this in your `.pkgmeta` file as well.
+Files beginning with a period, like `.pkgmeta` and `.docmeta`, are **always** ignored by the packager and do not need to be listed here.
 
-Example:
+### Changing the package name
+
+The packager will set the addon directory name and package name based on the file name of your TOC file. If you want to use another name, you can specify this with the `package-as` directive.
+
 ```yaml
 package-as: Monkey
 ```
 
+This example will make is so the root directory of the package zip file is `Monkey` as well as use `Monkey-version` as the package file name.
+
 ### Specifying dependencies
 
-To specify dependencies that will show on the site and also through the Twitch App, you can do so with the `required-dependencies` and `optional-dependencies` headers.
+To specify dependencies that will show on the CurseForge website and the Twitch App, you can use the `required-dependencies` and `optional-dependencies` headers with a list of project short names (slugs). This will not add any files to the package.
 
-Example:
 ```yaml
 required-dependencies:
-  - monkey-town # same as monkey-town/mainline
+  - monkey-town
 
 optional-dependencies:
   - monkey-city
 ```
-This will not add anything to any files in your zip.
 
-The list consists of the short names of projects or project/repository combos.
+You can also specify hard-embedded libraries or externals using a third-party repo for a CurseForge project using the `embedded-libraries` header. This will make sure they receive points for it in the [Author Rewards Program](https://authors.curseforge.com/knowledge-base/rewards/3447-rewards-program-faq).
 
-
-### Tools Used
-
-If you want to specify that you used a tool that is not a library, but would like people to know that it was used, and for it to receive points for the Author Rewards Program, you can do so with the `tools-used` header.
-
-Example:
 ```yaml
-tools-used:
-  - data-tools # same as data-tools/mainline
+embedded-libraries:
+  - libbanana-1-0
 ```
 
+### Tools used
+
+If you want to specify that you used a tool that is not a library, but would like people to know that it was used, and for it to receive points for the [Author Rewards Program](https://authors.curseforge.com/knowledge-base/rewards/3447-rewards-program-faq), you can do so with the `tools-used` header.
+
+```yaml
+tools-used:
+  - data-tools
+```
 
 ### Manual Changelog
 
-If you want to make your own changelog manually rather than having one automatically generated for you, that's possible with the following specification.
+If you want to make your own changelog manually rather than having one automatically generated for you, that is possible using the `manual-changelog` header.
 
-Example:
 ```yaml
 manual-changelog: CHANGELOG.txt
 ```
-You can specify any filepath you want. If it cannot be found, the automatic changelog will still be created.
 
-If you want a changelog that is not plain text, use the following format:
+You can specify any file path you want. If it cannot be found, the automatic changelog will still be created.
+
+If you want a changelog that is not plain text, you can use the following format:
+
 ```yaml
 manual-changelog:
-  filename: CHANGELOG.txt
+  filename: CHANGELOG.md
   markup-type: markdown
 ```
+
 Supported markup types are: `plain`, `html`, and `markdown`.
 
+### Creating a nolib package
 
-### License Output
+If your project has libraries, you can also create a second addon zip that does not include any externals, or a `nolib` package. This is disabled by default and nolib packages and will never be uploaded to CurseForge. If you publish GitHub releases, the nolib package will be attached to the release.
 
-If you want your project's license to be automatically included with your zip, you can specify it with `license-output`.
 ```yaml
-license-output: LICENSE.txt
+enable-nolib-creation: yes
 ```
-You can specify any filepath you want.
 
+## Full Example
 
-### -nolib Creation
-
-If your project has libraries, by default two zips will be made, one with libraries (main one) and one without, the `-nolib` version. You can disable this with the following:
-```yaml
-enable-nolib-creation: no
-```
-If not specified, it will default to yes.
-
-
-### Why call it PackageMeta?
-
-It's a nice, neutral name. We didn't want something CurseForge-specific, in case anyone else decides to implement it.
-
-Also, since we don't want to limit it to just external definitions, we went for something more generic than .externals
-
-Full Example:
 ```yaml
 package-as: Monkey
 
 externals:
   libs/LibStub:
-    url: https://repos.wowace.com/wow/libstub/mainline/trunk
-    tag: latest
+    url: https://repos.wowace.com/wow/libstub/trunk
+    tag: 1.0
   libs/CallbackHandler-1.0:
-    url: https://repos.wowace.com/wow/callbackhandler/mainline/trunk/CallbackHandler-1.0
+    url: https://repos.wowace.com/wow/callbackhandler/trunk/CallbackHandler-1.0
     tag: latest
-  libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/mainline/trunk
+  libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/trunk
   libs/LibBanana-1.0:
-    url: https://repos.curseforge.net/wow/libbanana-1-0/mainline.git
-    tag: 1.2
+    url: https://github.com/monkehdude/LibBanana-1.0.git
   libs/LibSuit-2.0:
-    url: https://repos.curseforge.net/wow/libsuit-2-0/mainline
+    url: https://repos.curseforge.net/wow/libsuit-2-0
+    type: hg
 
 move-folders:
   Monkey/Modules/Suit: Monkey_Suit
   Monkey/Modules/Hat: Monkey_Hat
 
 ignore:
-  - Scripts # ignore the scripts folder
-  - Some/File.txt # ignore a specific file
+  - Scripts
+  - Modules/Debug.lua
+  - *.txt
 
 required-dependencies:
   - monkey-town
@@ -202,10 +160,13 @@ required-dependencies:
 optional-dependencies:
   - monkey-city
 
-manual-changelog: CHANGELOG.txt
-
-license-output: LICENSE.txt
+embedded-libraries:
+  - libbanana-1-0
 
 tools-used:
-  - data-tools # same as data-tools/mainline
+  - data-tools
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
 ```
