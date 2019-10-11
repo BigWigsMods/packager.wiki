@@ -20,7 +20,7 @@ get replaced with some lines like `L["Some key"] = "Some value"`.
   - "lua_table" - Output the entire table. For example:  
     `{ ["Some key"] = "Some value", }`.
 - `key`
-  - Outputs the value of a single phrase key. If used, `format` is ignored.
+  - Outputs the value of a single phrase. If used, `format` is ignored.
 - `handle-unlocalized` - What happens to unlocalized phrases.
   - "english" *(default)* - Output the english value.
   - "comment" - Output the english value and comment out the line.
@@ -52,11 +52,7 @@ Here's an example using [AceLocale-3.0](https://www.wowace.com/projects/ace3/pag
 ### enUS.lua
 
 ```lua
-local debug = false
---@debug@
-debug = true
---@end-debug@
-local L = LibStub("AceLocale-3.0"):NewLocale("MyAddon", "enUS", true, debug)
+local L = LibStub("AceLocale-3.0"):NewLocale("MyAddon", "enUS", true)
 
 --@localization(locale="enUS", format="lua_additive_table", same-key-is-true=true, handle-subnamespaces="concat")@
 ```
@@ -64,20 +60,12 @@ local L = LibStub("AceLocale-3.0"):NewLocale("MyAddon", "enUS", true, debug)
 Results in:
 
 ```lua
-local debug = false
---[===[@debug@
-debug = true
---@end-debug@]===]
-local L = LibStub("AceLocale-3.0"):NewLocale("MyAddon", "enUS", true, debug)
+local L = LibStub("AceLocale-3.0"):NewLocale("MyAddon", "enUS", true)
 
 L["Hello, World!"] = true
 L["How are you today?"] = true
 L["AwesomeModule/Eat some pie"] = "Eat some pie"
 ```
-
-The `@debug@` usage here is so AceLocale will error for phrases that are used by
-your addon but are not defined when using a source checkout, but will not error
-when the addon is packaged.
 
 ### deDE.lua
 
