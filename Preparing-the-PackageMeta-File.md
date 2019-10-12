@@ -2,7 +2,7 @@
 
 The PackageMeta file is a [YAML](https://en.wikipedia.org/wiki/YAML) file named `.pkgmeta` that goes in the root of your project directory. This file is used to configure the packager for your addon.
 
-In Windows it is a bit difficult to create a "dot file", but if you add a period at the end of the file name, it will keep the leading period and drop the ending one. For example, typing `.pkgmeta.` as the name after creating a new file will save the file as `.pkgmeta`.
+In Windows it is a bit difficult to create a "dot file", but if you add a period at the end of the file name, it will keep the leading period and drop the ending one. For example, typing `.pkgmeta.` as the name after creating a new file will save the file as "`.pkgmeta`".
 
 Please note, the YAML spec disallows tabs so **make sure you use spaces for indentation** or the packager will not parse your `.pkgmeta` file correctly.
 
@@ -29,11 +29,13 @@ externals:
 
 You do not need to have an empty `Libs` folder for the above example to work, it will be created for you.
 
-In this example, `LibMonkey`, `LibBanana` and `LibSuit` will be packaged with the latest version available, `CallbackHandler` will be packaged with the latest tag available, and `LibStub` will be packaged with tag 1.0 always.
+In this example, `LibMonkey`, `LibBanana` and `LibSuit` will be packaged with the latest version available, `CallbackHandler` will be packaged with the latest tag available, and `LibStub` will be packaged with tag 1.0 always. For Git and Mercurial repositories, you can also specify a branch name instead of a tag as the `tag` value.
 
-The packager will try to guess the repo type from the url, but you can define it using the `type` directive. Subversion (svn), Git (git), and Mercurial (hg) repos are supported.
+The packager will try to guess the repository type from the url, but you can define it using the `type` directive. Subversion (svn), Git (git), and Mercurial (hg) repositories are supported.
 
-The packager will also try to parse an external's `.pkgmeta`, if it is present, to ignore files.
+The packager will also try to automatically associate the external with it's CurseForge project from the url. If the external is on CurseForge, but uses a third-party repository, you can use `curse-slug` to associate the CurseForge project manually. You can add the slug using `embedded-libraries` header instead if you'd rather use the "`directory: url`" short form.
+
+If a `.pkgmeta` file exists for the external, the packager will parse it for ignored files to exclude from the package.
 
 ### Moving folders around
 
@@ -84,12 +86,14 @@ optional-dependencies:
   - monkey-city
 ```
 
-You can also specify hard-embedded libraries or externals using a third-party repo for a CurseForge project using the `embedded-libraries` header. This will make sure they receive points for it in the [Author Rewards Program](https://authors.curseforge.com/knowledge-base/rewards/3447-rewards-program-faq).
+You can also specify libraries that are committed to the repo (hard embed) or externals using a third-party repo for a CurseForge project using the `embedded-libraries` header. This will make sure they receive points for it in the [Author Rewards Program](https://authors.curseforge.com/knowledge-base/rewards/3447-rewards-program-faq).
 
 ```yaml
 embedded-libraries:
-  - libbanana-1-0
+  - libbongo-1-0
 ```
+
+Say you are using LibBonbo-1.0, which is available on CurseForge, but always want it available to the addon regardless of if you make a `nolib` package or not. With `embedded-libraries` you can commit the library to your repo and still list it as an embedded library.
 
 ### Tools used
 
@@ -164,7 +168,7 @@ optional-dependencies:
   - monkey-city
 
 embedded-libraries:
-  - libbanana-1-0
+  - libbongo-1-0
 
 tools-used:
   - data-tools
