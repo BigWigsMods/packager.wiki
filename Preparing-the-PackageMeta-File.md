@@ -33,7 +33,7 @@ In this example, `LibMonkey`, `LibBanana` and `LibSuit` will be packaged with th
 
 The packager will try to guess the repository type from the url, but you can define it using the `type` directive. Subversion (svn), Git (git), and Mercurial (hg) repositories are supported.
 
-The packager will also try to automatically associate the external with it's CurseForge project from the url. If the external is on CurseForge, but uses a third-party repository, you can use `curse-slug` to associate the CurseForge project manually. You can add the slug using `embedded-libraries` header instead if you'd rather use the "`directory: url`" short form.
+The packager will also try to automatically associate the external with it's CurseForge project from the url. If the external is on CurseForge, but uses a third-party repository, you can use `curse-slug` to associate the CurseForge project manually. You can also add the slug using the [`embedded-libraries`](#specifying-dependencies) header instead if you would rather use the "`directory: url`" short form.
 
 If a `.pkgmeta` file exists for the external, the packager will parse it for ignored files to exclude from the package.
 
@@ -93,7 +93,7 @@ embedded-libraries:
   - libbongo-1-0
 ```
 
-Say you are using LibBonbo-1.0, which is available on CurseForge, but always want it available to the addon regardless of if you make a `nolib` package or not. With `embedded-libraries` you can commit the library to your repo and still list it as an embedded library.
+Say you are using LibBongo-1.0, which is available on CurseForge, but always want it available to the addon regardless of if you make a `nolib` package or not. With `embedded-libraries` you can commit the library to your repo and still list it as an embedded library.
 
 ### Tools used
 
