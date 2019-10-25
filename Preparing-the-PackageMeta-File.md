@@ -29,7 +29,9 @@ externals:
 
 You do not need to have an empty `Libs` folder for the above example to work, it will be created for you.
 
-In this example, `LibMonkey`, `LibBanana` and `LibSuit` will be packaged with the latest version available, `CallbackHandler` will be packaged with the latest tag available, and `LibStub` will be packaged with tag 1.0 always. For Git and Mercurial repositories, you can also specify a branch name instead of a tag as the `tag` value.
+In this example, `LibMonkey`, `LibBanana` and `LibSuit` will be packaged with the latest version available, `CallbackHandler` will be packaged with the latest tag available, and `LibStub` will be packaged with tag 1.0 always. 
+
+For Git and Mercurial repositories, you can use a `tag`, `branch`, or `commit` directive to specify what is checked out. Subversion repositories only support `tag`, but you can use any valid repo path as the url if you set the `type` to `svn`.
 
 The packager will try to guess the repository type from the url, but you can define it using the `type` directive. Subversion (svn), Git (git), and Mercurial (hg) repositories are supported.
 
