@@ -83,7 +83,6 @@ These occur based on filetype, as they tend to tie into the comment system for t
 
 The insides aren't removed so that line numbers stay the same, they just cause them to be commented out.
 
-
 ### Lua
 
 ```lua
@@ -91,20 +90,25 @@ The insides aren't removed so that line numbers stay the same, they just cause t
   -- Your code here
 --@end-debug@
 ```
-and
+
+Turns into
+
 ```lua
 --[===[@debug
   -- Your code here
 --@end-debug]===]
 ```
 
-Turn into
+and
+
 ```lua
 --[===[@non-debug@
   -- Your code here
 --@end-non-debug@]===]
 ```
-and
+
+Turns into
+
 ```lua
 --@non-debug@
   -- Your code here
@@ -115,20 +119,41 @@ and
 ### XML
 
 ```xml
-<!--@alpha@-->
-<something />>
-<!--@end-alpha@-->
+<!--@debug@-->
+  <something />
+<!--@end-debug@-->
 ```
 
-Turns into .
-.
-Turns into and .
+Turns into
+
+```xml
+<!--@debug@
+  <something />
+@end-debug@-->
+```
+
+and
+
+```xml
+<!--@non-debug@
+<something />
+@end-non-debug@-->
+```
+
+Turns into
+
+```xml
+<!--@non-debug@-->
+<something />
+<!--@end-non-debug@-->
+```
+
 
 ### TOC
 
-`#@debug@` and `#@end-debug@`
-Turns into
-`#@debug@` and `#@end-debug@`
+`#@debug@` and `#@end-debug@`  
+Turns into  
+`#@debug@` and `#@end-debug@`  
 as well as adding a # to the beginning of each line in-between.
 
 ## Exclude from packaging
@@ -160,6 +185,7 @@ These occur based on filetype, as they tend to tie into the comment system for t
 ```
 
 Removes everything between the `@do-not-package@` and `@end-do-not-package@` tags including the two tags themselves. This may cause line numbers of subsequent lines to change. The typical usage is at the end of Lua files surrounding debugging functions and other code that end users should never see/execute.
+
 Because of pre-commit hooks, you will still need to comment out the `@do-not-package@` and `@end-do-not-package@` tags for the relevant file types.
 
 
