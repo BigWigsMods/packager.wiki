@@ -136,7 +136,7 @@ and
 
 ```xml
 <!--@non-debug@
-<something />
+  <something />
 @end-non-debug@-->
 ```
 
@@ -144,7 +144,7 @@ Turns into
 
 ```xml
 <!--@non-debug@-->
-<something />
+  <something />
 <!--@end-non-debug@-->
 ```
 
