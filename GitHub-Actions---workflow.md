@@ -53,4 +53,4 @@ jobs:
           args: -g 1.13.5 -w 0
 ```
 
-That's it, feel free to open an issue and tag @p3lim if you're having questions or issues specifically related to this.
+That's it, feel free to open an issue and tag [**@p3lim**](https://github.com/p3lim) if you're having questions or issues specifically related to this.
