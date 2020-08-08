@@ -1,0 +1,57 @@
+
+This is a guide on how to set up a GitHub workflow to run the packager script automatically for your AddOn when hosted on GitHub.  
+Only relevant parts to the packager project will be detailed here, for the full know-how on workflows please see the [GitHub Docs](https://docs.github.com/en/actions/configuring-and-managing-workflows) on the matter,  
+and their [docs for the full workflow syntax](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions).
+
+All of this can be done directly on GitHub, by clicking "Actions" on the project page for your AddOn, then "Skip this and set up a workflow yourself".  
+Otherwise, create a file `.github/workflows/release.yml` in your project's directory and edit that if you prefer your own tools.
+
+The below example should be pretty self-explanatory. It's written in [YAML](https://yaml.org/), and aside from the annotations provided, the only thing to keep in mind are the environment variables needed to upload the packaged AddOn archive. These environment variables are detailed in the [README](https://github.com/BigWigsMods/packager#readme) of the packager, and need to be stored as "secrets" on your GitHub project page. Please follow [this GitHub documentation](https://docs.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) on how to do that.
+
+Annotated workflow example:
+```yaml
+# description of this workflow, can be anything you want
+name: Package and release
+
+# we need to let GitHub know _when_ we want to release, typically only when we create a new tag.
+# this will target only tags, and not all pushes to the master branch.
+# this part can be heavily customized to your liking, like targeting only tags that match a certain word, other branches or even pullrequests.
+on:
+  push:
+    tags:
+      - '**'
+
+# a workflow is built up as jobs, and within these jobs are steps
+jobs:
+
+  # "release" here can be anything in one word
+  release:
+
+    # we can run our steps on pretty much anything, but the "ubuntu-latest" image is a safe bet
+    runs-on: ubuntu-latest
+
+    # specify the environment variables used by the packager, matched to the secrets from the project on GitHub
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_OAUTH }}
+
+    # "steps" holds a list of all the steps needed to package and release our AddOn
+    steps:
+
+      # we first have to clone the AddOn project, which is simple enough, and is a required step
+      - name: Clone project
+        uses: actions/checkout@v2
+
+      # once cloned, we just run the GitHub Action for the packager project
+      - name: Package and release
+        uses: BigWigsMods/packager@github-action
+
+      # another example where we supply additional arguments, this is specifically to release for the Classic version of the game
+      - name: Package and release for Classic
+        uses: BigWigsMods/packager@github-action
+        with:
+          args: -g 1.13.5 -w 0
+```
+
+That's it, feel free to open an issue and tag @p3lim if you're having questions or issues specifically related to this.
