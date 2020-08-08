@@ -1,7 +1,6 @@
 
-This is a guide on how to set up a GitHub workflow to run the packager script automatically for your AddOn when hosted on GitHub.  
-Only relevant parts to the packager project will be detailed here, for the full know-how on workflows please see the [GitHub Docs](https://docs.github.com/en/actions/configuring-and-managing-workflows) on the matter,  
-and their [docs for the full workflow syntax](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions).
+This is a guide on how to set up a GitHub workflow to run the packager automatically for your AddOns hosted on GitHub.  
+Only relevant parts to the packager project will be detailed here, for the full know-how on workflows please see the [GitHub Docs](https://docs.github.com/en/actions/configuring-and-managing-workflows) on the matter, and their [docs for the full workflow syntax](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions).
 
 All of this can be done directly on GitHub, by clicking "Actions" on the project page for your AddOn, then "Skip this and set up a workflow yourself".  
 Otherwise, create a file `.github/workflows/release.yml` in your project's directory and edit that if you prefer your own tools.
