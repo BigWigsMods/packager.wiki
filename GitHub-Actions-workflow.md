@@ -14,7 +14,8 @@ name: Package and release
 
 # we need to let GitHub know _when_ we want to release, typically only when we create a new tag.
 # this will target only tags, and not all pushes to the master branch.
-# this part can be heavily customized to your liking, like targeting only tags that match a certain word, other branches or even pullrequests.
+# this part can be heavily customized to your liking, like targeting only tags that match a certain word,
+# other branches or even pullrequests.
 on:
   push:
     tags:
@@ -29,7 +30,7 @@ jobs:
     # we can run our steps on pretty much anything, but the "ubuntu-latest" image is a safe bet
     runs-on: ubuntu-latest
 
-    # specify the environment variables used by the packager, matched to the secrets from the project on GitHub
+    # specify the environment variables used by the packager, matching the secrets from the project on GitHub
     env:
       CF_API_KEY: ${{ secrets.CF_API_KEY }}
       WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
@@ -46,7 +47,8 @@ jobs:
       - name: Package and release
         uses: BigWigsMods/packager@github-action
 
-      # another example where we supply additional arguments, this is specifically to release for the Classic version of the game
+      # another example where we supply additional arguments, this example is specifically to release
+      # for the Classic version of the game
       - name: Package and release for Classic
         uses: BigWigsMods/packager@github-action
         with:
