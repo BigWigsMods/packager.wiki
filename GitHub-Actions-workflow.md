@@ -1,9 +1,8 @@
+This is a guide on how to set up a GitHub workflow to run the packager automatically for your AddOns hosted on GitHub.
 
-This is a guide on how to set up a GitHub workflow to run the packager automatically for your AddOns hosted on GitHub.  
-Only relevant parts to the packager project will be detailed here, for the full know-how on workflows please see the [GitHub Docs](https://docs.github.com/en/actions/configuring-and-managing-workflows) on the matter, and their [docs for the full workflow syntax](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions).
+Only parts relevant to the packager project will be detailed here. For the full know-how on workflows, you can refer to the [GitHub Docs](https://docs.github.com/en/actions/configuring-and-managing-workflows) on the matter and their [docs for the full workflow syntax](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions).
 
-All of this can be done directly on GitHub, by clicking "Actions" on the project page for your AddOn, then "Skip this and set up a workflow yourself".  
-Otherwise, create a file `.github/workflows/release.yml` in your project's directory and edit that if you prefer your own tools.
+All of this can be done directly on GitHub, by clicking "Actions" on the project page for your AddOn, then "Skip this and set up a workflow yourself". You can also just create a file, e.g., `.github/workflows/release.yml`, in your project directory and edit that if you prefer your own tools.
 
 The below example should be pretty self-explanatory. It's written in [YAML](https://yaml.org/), and aside from the annotations provided, the only thing to keep in mind are the environment variables needed to upload the packaged AddOn archive. These environment variables are detailed in the [README](https://github.com/BigWigsMods/packager#readme) of the packager, and need to be stored as "secrets" on your GitHub project page. Please follow [this GitHub documentation](https://docs.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) on how to do that.
 
@@ -34,7 +33,8 @@ jobs:
     env:
       CF_API_KEY: ${{ secrets.CF_API_KEY }}
       WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
-      GITHUB_OAUTH: ${{ secrets.GITHUB_OAUTH }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}  # "GITHUB_TOKEN" is a secret always provided to the workflow
+                                                 # if you want to use your own token, the name cannot start with "GITHUB_"
 
     # "steps" holds a list of all the steps needed to package and release our AddOn
     steps:
