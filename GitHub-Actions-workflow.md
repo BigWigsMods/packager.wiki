@@ -41,7 +41,9 @@ jobs:
 
       # we first have to clone the AddOn project, which is simple enough, and is a required step
       - name: Clone project
-        uses: actions/checkout@v2
+        uses: actions/checkout@v1
+        with:
+          fetch-depth: 50
 
       # once cloned, we just run the GitHub Action for the packager project
       - name: Package and release
