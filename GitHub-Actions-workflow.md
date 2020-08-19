@@ -23,7 +23,7 @@ on:
 # a workflow is built up as jobs, and within these jobs are steps
 jobs:
 
-  # "release" here can be anything in one word
+  # "release" is a job, you can name it anything you want
   release:
 
     # we can run our steps on pretty much anything, but the "ubuntu-latest" image is a safe bet
@@ -39,10 +39,12 @@ jobs:
     # "steps" holds a list of all the steps needed to package and release our AddOn
     steps:
 
-      # we first have to clone the AddOn project, which is simple enough, and is a required step
+      # we first have to clone the AddOn project, this is a required step
       - name: Clone project
         uses: actions/checkout@v1
         with:
+          # you can specify how much of the commit history you want to fetch,
+          # which is useful for controlling the length of the automated changelog
           fetch-depth: 50
 
       # once cloned, we just run the GitHub Action for the packager project
