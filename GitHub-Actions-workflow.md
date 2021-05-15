@@ -41,8 +41,8 @@ jobs:
 
       # we first have to clone the AddOn project, this is a required step
       - name: Clone project
-        uses: actions/checkout@v1 # note: v2 breaks git history, so generating a changelog and
-                                  # file naming for alpha builds will not work properly
+        uses: actions/checkout@v1  # note: checkout@v2 breaks git history, so generating a changelog and
+                                   # file naming for non-tagged builds will not work properly
 
       # once cloned, we just run the GitHub Action for the packager project
       - name: Package and release
