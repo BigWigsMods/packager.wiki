@@ -50,11 +50,11 @@ jobs:
         uses: BigWigsMods/packager@v1
 
       # another example where we supply additional arguments, this example is specifically to release
-      # for the Classic version of the game
-      - name: Package and release for Classic
+      # for the Burning Crusade Classic version of the game and doesn't upload to WoWInterface
+      - name: Package and release for Burning Crusade Classic
         uses: BigWigsMods/packager@v1
         with:
-          args: -g classic -w 0
+          args: -g bcc -w 0
 ```
 
 That's it, feel free to open an issue and tag [**@p3lim**](https://github.com/p3lim) if you're having questions or issues specifically related to this.
