@@ -59,7 +59,7 @@ To make the packager ignore files, you can use the `ignore` header with a list o
 ignore:
   - Scripts            # ignore the scripts folder
   - Modules/Debug.lua  # ignore a specific file
-  - *.txt              # ignore multiple files with a pattern
+  - "*.txt"              # ignore multiple files with a pattern
 ```
 
 The path should be the working copy path and is not affected by `move-folders`. You can also specify paths that an external will add to ignore unwanted files that the external includes.
@@ -161,7 +161,7 @@ move-folders:
 ignore:
   - Scripts
   - Modules/Debug.lua
-  - *.txt
+  - "*.txt"
 
 required-dependencies:
   - monkey-town
