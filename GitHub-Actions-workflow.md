@@ -42,17 +42,18 @@ jobs:
 
       # we first have to clone the AddOn project, this is a required step
       - name: Clone project
-        uses: actions/checkout@v1  # note: checkout@v2 breaks git history, so generating a changelog and
-                                   # file naming for non-tagged builds will not work properly
+        uses: actions/checkout@v2
+        with:
+          fetch-depth: 0  # gets git history for changelogs
 
       # once cloned, we just run the GitHub Action for the packager project
       - name: Package and release
-        uses: BigWigsMods/packager@v1
+        uses: BigWigsMods/packager@v2
 
       # another example where we supply additional arguments, this example is specifically to release
       # for the Burning Crusade Classic version of the game and doesn't upload to WoWInterface
       - name: Package and release for Burning Crusade Classic
-        uses: BigWigsMods/packager@v1
+        uses: BigWigsMods/packager@v2
         with:
           args: -g bcc -w 0
 ```
