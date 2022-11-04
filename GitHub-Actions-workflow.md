@@ -52,7 +52,7 @@ jobs:
 
       # another example where we supply additional arguments, this example is specifically to release
       # for the Wrath of the Lich King Classic version of the game and doesn't upload to WoWInterface
-      - name: Package and release for Burning Crusade Classic
+      - name: Package and release for Wrath of the Lich King Classic
         uses: BigWigsMods/packager@v2
         with:
           args: -g wrath -w 0
