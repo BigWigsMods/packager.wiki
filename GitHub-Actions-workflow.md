@@ -44,18 +44,18 @@ jobs:
       - name: Clone project
         uses: actions/checkout@v3
         with:
-          fetch-depth: 0  # gets git history for changelogs
+          fetch-depth: 0  # gets entire git history, needed for automatic changelogs
 
       # once cloned, we just run the GitHub Action for the packager project
       - name: Package and release
         uses: BigWigsMods/packager@v2
 
       # another example where we supply additional arguments, this example is specifically to release
-      # for the Burning Crusade Classic version of the game and doesn't upload to WoWInterface
+      # for the Wrath of the Lich King Classic version of the game and doesn't upload to WoWInterface
       - name: Package and release for Burning Crusade Classic
         uses: BigWigsMods/packager@v2
         with:
-          args: -g bcc -w 0
+          args: -g wrath -w 0
 ```
 
 That's it, feel free to open an issue and tag [**@p3lim**](https://github.com/p3lim) if you're having questions or issues specifically related to this.
