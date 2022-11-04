@@ -4,7 +4,7 @@ Only parts relevant to the packager project will be detailed here. For the full 
 
 All of this can be done directly on GitHub, by clicking "Actions" on the project page for your AddOn, then "Skip this and set up a workflow yourself". You can also just create a file, e.g., `.github/workflows/release.yml`, in your project directory and edit that if you prefer your own tools.
 
-The below example should be pretty self-explanatory. It's written in [YAML](https://yaml.org/), and aside from the annotations provided, the only thing to keep in mind are the environment variables needed to upload the packaged AddOn archive. These environment variables are detailed in the [README](https://github.com/BigWigsMods/packager#readme) of the packager, and need to be stored as "secrets" on your GitHub project page. Please follow [this GitHub documentation](https://docs.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) on how to do that.
+The below example should be pretty self-explanatory. It's written in [YAML](https://yaml.org/), and aside from the annotations provided, the only thing to keep in mind are the environment variables needed to upload the packaged AddOn archive. These environment variables are detailed in the [README](https://github.com/BigWigsMods/packager#uploading) of the packager, and need to be stored as "secrets" on your GitHub project page. Please follow [this GitHub documentation](https://docs.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) on how to do that.
 
 Annotated workflow example:
 ```yaml
