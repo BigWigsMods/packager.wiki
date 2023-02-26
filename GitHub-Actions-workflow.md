@@ -6,6 +6,8 @@ All of this can be done directly on GitHub, by clicking "Actions" on the project
 
 The below example should be pretty self-explanatory. It's written in [YAML](https://yaml.org/), and aside from the annotations provided, the only thing to keep in mind are the environment variables needed to upload the packaged AddOn archive. These environment variables are detailed in the [README](https://github.com/BigWigsMods/packager#uploading) of the packager, and need to be stored as "secrets" on your GitHub project page. Please follow [this GitHub documentation](https://docs.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) on how to do that.
 
+**Important:** The automatically-generated `GITHUB_TOKEN` secret must be [configured with read-write permissions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#setting-the-permissions-of-the-github_token-for-your-repository) for your own repository to permit the packager to publish releases. Failure to do so will result in "Resource not accessible by integration" errors.
+
 Annotated workflow example:
 ```yaml
 # description of this workflow, can be anything you want
