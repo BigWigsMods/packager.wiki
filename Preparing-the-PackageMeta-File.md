@@ -76,6 +76,21 @@ The path should be the working copy path and is not affected by `move-folders`. 
 
 Files beginning with a period, like `.pkgmeta` and `.docmeta`, are **always** ignored by the packager and do not need to be listed here.
 
+### Copying files without processing
+
+The packager processes `.lua`, `.md`, `.toc`, `.txt`, and `.xml` files as it copies them, replacing keywords and converting line endings. To have files copied exactly as they are instead, you can use the `plain-copy` header with a list of file paths or globs.
+
+```yaml
+plain-copy:
+  - Data               # copy everything in the data folder as-is
+  - Modules/Tables.lua # copy a specific file as-is
+  - "*.md"             # copy multiple files with a pattern
+```
+
+Nothing is changed in these files. The keywords listed in [[Repository Keyword Substitutions]] and [[Localization Substitution]] are left in place, debug and other build type blocks are not touched, and line endings are not converted. This can speed up packaging if your addon includes large data files.
+
+Paths are matched the same way as for `ignore`. If a file is listed in both `ignore` and `plain-copy`, it is ignored.
+
 ### Manual Changelog
 
 If you want to make your own changelog manually rather than having one automatically generated for you, that is possible using the `manual-changelog` header.
@@ -162,6 +177,11 @@ ignore:
   - Scripts
   - Modules/Debug.lua
   - "*.txt"
+
+plain-copy:
+  - Data
+  - Modules/Tables.lua
+  - "*.md"
 
 required-dependencies:
   - monkey-town
