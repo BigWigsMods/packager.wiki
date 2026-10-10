@@ -18,7 +18,7 @@ This example will make is so the root directory of the package zip file is `Monk
 
 ### Including external libraries
 
-External libraries, or just "externals", are specified by providing the `externals` header and key-value pairs for the local path to the remote repository.
+External libraries, or just "externals", are specified by providing the `externals` header and key-value pairs for the local path to the remote repository or zip archive.
 
 ```yaml
 externals:
@@ -31,23 +31,31 @@ externals:
   Libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/trunk
   Libs/LibBanana-1.0:
     url: https://github.com/monkehdude/LibBanana-1.0.git
+    path: LibBanana-1.0
     curse-slug: libbanana-1-0
   Libs/LibSuit-2.0:
     url: https://repos.curseforge.net/wow/libsuit-2-0
     type: hg
+  Libs/LibCoconut-1.0: https://github.com/monkehdude/LibCoconut-1.0/releases/download/v1.2/LibCoconut-1.0-v1.2.zip
 ```
 
 You do not need to have an empty `Libs` folder for the above example to work, it will be created for you.
 
-In this example, `LibMonkey`, `LibBanana` and `LibSuit` will be packaged with the latest version available, `CallbackHandler` will be packaged with the latest tag available, and `LibStub` will be packaged with tag 1.0 always. 
+In this example, `LibMonkey`, `LibBanana` and `LibSuit` will be packaged with the latest version available, `CallbackHandler` will be packaged with the latest tag available, and `LibStub` will be packaged with tag 1.0 always. `LibCoconut` will be packaged with whatever is in the zip archive at its url.
+
+The packager will try to guess the repository type from the url, but you can define it using the `type` directive. Subversion (svn), Git (git), and Mercurial (hg) repositories, and zip archives (zip) are supported.
 
 For Git and Mercurial repositories, you can use a `tag`, `branch`, or `commit` directive to specify what is checked out. Subversion repositories only support `tag`, but you can use any valid repo path as the url if you set the `type` to `svn`.
 
-The packager will try to guess the repository type from the url, but you can define it using the `type` directive. Subversion (svn), Git (git), and Mercurial (hg) repositories are supported.
+If the library is not in the root of the repository or archive, you can use the `path` directive to set the folder that is packaged. In this example, only the contents of the `LibBanana-1.0` folder in the `LibBanana-1.0` repository will be copied to `Libs/LibBanana-1.0`. For Subversion repositories and Git repositories ending in `.git`, you can also include the folder in the url, like `CallbackHandler` does above.
+
+A url ending in `.zip` is downloaded and extracted instead of being checked out. If the url for an archive does not end in `.zip`, set `type: zip`. If the archive contains a single top-level folder, like the addon folder in a packaged release or the folder GitHub wraps the archive for a tag or branch in, the contents of that folder are used. `path` starts from inside that folder, so do not include the folder's name in it.
+
+The files in a zip archive are copied exactly as they are, the same as files listed under [`plain-copy`](#copying-files-without-processing). If a library does not have a packaged release and relies on keywords being replaced, use its repository as the external instead.
 
 The packager will also try to automatically associate the external with it's CurseForge project from the url. If the external is on CurseForge, but uses a third-party repository, you can use `curse-slug` to associate the CurseForge project manually. You can also add the slug using the [`embedded-libraries`](#specifying-dependencies) header instead if you would rather use the "`directory: url`" short form.
 
-If a `.pkgmeta` file exists for the external, the packager will parse it for ignored files to exclude from the package.
+If a `.pkgmeta` file exists for the repository external, the packager will parse it for ignored files to exclude from the package. To exclude additional files from the external from of the package, you can add them to your own [`ignore`](#ignoring-files-or-folders) list (e.g. `- Libs/LibStub/tests`).
 
 ### Moving folders around
 
@@ -69,7 +77,7 @@ To make the packager ignore files, you can use the `ignore` header with a list o
 ignore:
   - Scripts            # ignore the scripts folder
   - Modules/Debug.lua  # ignore a specific file
-  - "*.txt"              # ignore multiple files with a pattern
+  - "*.txt"            # ignore multiple files with a pattern
 ```
 
 The path should be the working copy path and is not affected by `move-folders`. You can also specify paths that an external will add to ignore unwanted files that the external includes.
@@ -164,10 +172,12 @@ externals:
   Libs/LibMonkey-1.0: https://repos.curseforge.net/wow/libmonkey-1-0/trunk
   Libs/LibBanana-1.0:
     url: https://github.com/monkehdude/LibBanana-1.0.git
+    path: LibBanana-1.0
     curse-slug: libbanana-1-0
   Libs/LibSuit-2.0:
     url: https://repos.curseforge.net/wow/libsuit-2-0
     type: hg
+  Libs/LibCoconut-1.0: https://github.com/monkehdude/LibCoconut-1.0/releases/download/v1.2/LibCoconut-1.0-v1.2.zip
 
 move-folders:
   Monkey/Modules/Suit: Monkey_Suit
