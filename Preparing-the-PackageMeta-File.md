@@ -6,6 +6,16 @@ In Windows it is a bit difficult to create a "dot file", but if you add a period
 
 Please note, the YAML spec disallows tabs so **make sure you use spaces for indentation** or the packager will not parse your `.pkgmeta` file correctly.
 
+### Changing the package name
+
+The packager will set the addon directory name and package name based on the file name of your TOC file. If you want to use another name, you can specify this with the `package-as` directive.
+
+```yaml
+package-as: Monkey
+```
+
+This example will make is so the root directory of the package zip file is `Monkey` as well as use `Monkey-version` as the package file name.
+
 ### Including external libraries
 
 External libraries, or just "externals", are specified by providing the `externals` header and key-value pairs for the local path to the remote repository.
@@ -66,15 +76,25 @@ The path should be the working copy path and is not affected by `move-folders`. 
 
 Files beginning with a period, like `.pkgmeta` and `.docmeta`, are **always** ignored by the packager and do not need to be listed here.
 
-### Changing the package name
+### Manual Changelog
 
-The packager will set the addon directory name and package name based on the file name of your TOC file. If you want to use another name, you can specify this with the `package-as` directive.
+If you want to make your own changelog manually rather than having one automatically generated for you, that is possible using the `manual-changelog` header.
 
 ```yaml
-package-as: Monkey
+manual-changelog: CHANGELOG.txt
 ```
 
-This example will make is so the root directory of the package zip file is `Monkey` as well as use `Monkey-version` as the package file name.
+You can specify any file path you want. If it cannot be found, the automatic changelog will still be created.
+
+If you want a changelog that is not plain text, you can use the following format:
+
+```yaml
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+```
+
+Supported markup types are: `plain`, `html`, and `markdown`.
 
 ### Specifying dependencies
 
@@ -105,26 +125,6 @@ If you want to specify that you used a tool that is not a library, but would lik
 tools-used:
   - data-tools
 ```
-
-### Manual Changelog
-
-If you want to make your own changelog manually rather than having one automatically generated for you, that is possible using the `manual-changelog` header.
-
-```yaml
-manual-changelog: CHANGELOG.txt
-```
-
-You can specify any file path you want. If it cannot be found, the automatic changelog will still be created.
-
-If you want a changelog that is not plain text, you can use the following format:
-
-```yaml
-manual-changelog:
-  filename: CHANGELOG.md
-  markup-type: markdown
-```
-
-Supported markup types are: `plain`, `html`, and `markdown`.
 
 ### Creating a nolib package
 
